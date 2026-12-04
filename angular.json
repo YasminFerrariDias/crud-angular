@@ -39,6 +39,7 @@
               }
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/magenta-violet.css",
               "src/styles.scss"
             ],
             "scripts": [],
@@ -106,6 +107,7 @@
               }
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/magenta-violet.css",
               "src/styles.scss"
             ],
             "scripts": []
@@ -113,5 +115,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "77c22713-07ff-4c9f-a987-896ba565f3e0"
   }
 }
