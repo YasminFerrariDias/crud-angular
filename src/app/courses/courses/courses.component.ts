@@ -14,14 +14,14 @@ import { ErrorDialogComponent } from '../../shared/components/error-dialog/error
 
 export class CoursesComponent implements OnInit {
   courses$!: Observable<Course[]>;
-  displayedColumns = ['name', 'category'];
+  displayedColumns = ['_id', 'name', 'category'];
 
   // coursesService: CoursesService;
 
   constructor(
     private coursesService: CoursesService,
     public dialog: MatDialog,
-    
+
   ) {
     // this.courses = []
     // this.coursesService = new CoursesService();
