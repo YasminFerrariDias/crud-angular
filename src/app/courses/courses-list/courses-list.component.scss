@@ -1,0 +1,27 @@
+.mat-table {
+  overflow: auto;
+  max-height: 600px;
+}
+
+.action-column {
+  flex: 0 0 75px;
+  padding: 0;
+}
+
+.action-column button {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+}
+
+.action-column mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 20px;
+}
+
+.action-column-header {
+  flex: 0 0 55px;
+  padding: 0;
+}
