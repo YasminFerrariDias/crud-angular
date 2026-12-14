@@ -35,14 +35,19 @@ export class CourseFormComponent implements OnInit {
     this.form.setValue({
       _id: course._id,
       name: course.name,
-      category: course.category,
+      category: course.category.trim().toLowerCase(),
     })
   }
 
   onSubmit() {
     this.service.save(this.form.value)
-      .subscribe(result => this.onSuccess(), error =>  this.onError());
-    this.onCancel();
+      .subscribe({
+        next: () => {
+          this.onSuccess();
+          this.onCancel();
+        },
+        error: () => this.onError(),
+      });
   }
 
   onCancel() {

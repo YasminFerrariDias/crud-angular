@@ -9,7 +9,7 @@ import { first } from 'rxjs';
 
 export class CoursesService {
 
-  private readonly API = 'api/courses';
+  private readonly API = '/api/courses';
 
   constructor(private httpClient: HttpClient) { }
 
@@ -37,6 +37,6 @@ export class CoursesService {
   }
 
   private update(record: Partial<Course>) {
-    return this.httpClient.put<Course>(`${this.API}/${record}`, record).pipe(first());
+    return this.httpClient.put<Course>(`${this.API}/${record._id}`, record).pipe(first());
   }
 }

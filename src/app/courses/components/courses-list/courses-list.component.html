@@ -24,8 +24,8 @@
     </mat-header-cell>
 
     <mat-cell *matCellDef="let course" class="action-column">
-      <button mat-icon-button color="primary" arial-label="Editar curso">
-        <mat-icon (click)="onEdit(course)">edit</mat-icon>
+      <button mat-icon-button color="primary" arial-label="Editar curso" (click)="onEdit(course)">
+        <mat-icon>edit</mat-icon>
       </button>
 
       <button mat-icon-button color="warn" arial-label="Remover curso">
