@@ -1,6 +1,6 @@
 # Crud-Angular
 
-Front-end em Angular de um CRUD de cursos, baseado no curso CRUD Angular + Spring da Loiane Groner. Projeto de estudo em desenvolvimento.
+Front-end em Angular de um CRUD de cursos, baseado no curso CRUD Angular + Spring da Loiane Groner. Permite listar, criar, editar e remover cursos. Projeto de estudo em desenvolvimento.
 
 ## Tecnologias
 
@@ -22,9 +22,17 @@ npm start
 
 Acesse `http://localhost:4200`. O proxy encaminha as chamadas de `/api` para `http://localhost:8081`.
 
-## Funcionalidades
+## Rotas
 
-- Listar, criar, editar e remover cursos
+| Rota | Descrição |
+|------|-----------|
+| `/courses` | Lista os cursos |
+| `/courses/new` | Cria um curso |
+| `/courses/edit/:id` | Edita um curso |
+
+## Deploy
+
+[AngularCrud](https://crud-angular-1bplmgide-yassfdias-8108s-projects.vercel.app/courses) na Vercel.
 
 ## Próximos passos
 
