@@ -34,6 +34,8 @@ Acesse `http://localhost:4200`. O proxy encaminha as chamadas de `/api` para `ht
 
 [AngularCrud](https://crud-angular-1bplmgide-yassfdias-8108s-projects.vercel.app/courses) na Vercel.
 
+> A API está no plano gratuito do Render e pode demorar cerca de 1 minuto para responder na primeira requisição.
+
 ## Próximos passos
 
 - Validação do formulário
