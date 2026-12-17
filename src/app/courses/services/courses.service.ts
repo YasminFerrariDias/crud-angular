@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Course } from '../model/course';
 import { first } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -9,7 +10,7 @@ import { first } from 'rxjs';
 
 export class CoursesService {
 
-  private readonly API = '/api/courses';
+  private readonly API = `${environment.apiUrl}/courses`;
 
   constructor(private httpClient: HttpClient) { }
 

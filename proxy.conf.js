@@ -1,7 +1,7 @@
 const PROXY_CONFIG = [
   {
     context: ['/api'],
-    target: 'https://api-spring-nsa3.onrender.com',
+    target: 'http://localhost:8081',
     secure: true,
     changeOrigin: true,
     logLevel: 'debug',
