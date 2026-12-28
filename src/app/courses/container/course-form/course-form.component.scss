@@ -9,8 +9,12 @@ mat-card {
 }
 
 .min-width {
-  min-width: 100%;
   min-width: 150px;
+}
+
+.lesson-toolbar {
+  height: 48px;
+  justify-content: space-between;
 }
 
 mat-card-actions {
