@@ -13,20 +13,19 @@
         </mat-hint>
 
         <mat-error *ngIf="form.get('name')?.invalid">
-          {{ getErrorMessage('name') }}
+          {{ formUtils.getErrorMessage(form, 'name') }}
         </mat-error>
       </mat-form-field>
 
       <mat-form-field class="full-width">
         <mat-label>Categoria</mat-label>
         <mat-select formControlName="category">
-          <mat-option value=""> Selecione uma categoria </mat-option>
           <mat-option value="front-end"> Front-end </mat-option>
           <mat-option value="back-end"> Back-end </mat-option>
         </mat-select>
 
         <mat-error *ngIf="form.get('category')?.invalid">
-          {{ getErrorMessage('category') }}
+          {{ formUtils.getErrorMessage(form, 'category') }}
         </mat-error>
       </mat-form-field>
 
@@ -43,7 +42,7 @@
         </button>
       </mat-toolbar>
 
-      <mat-error *ngIf="isFormArrayRequired()" class="form-array-error">
+      <mat-error *ngIf="formUtils.isFormArrayRequired(form, 'lessons')" class="form-array-error">
         Adicione pelo menos uma aula.
       </mat-error>
 
@@ -55,7 +54,7 @@
               <input matInput formControlName="name">
 
               <mat-error *ngIf="getLessonsFormArray()[i].get('name')?.invalid">
-                {{ getErrorMessage('name') }}
+                {{ formUtils.getFormArrayFieldErrorMessage(form, 'lessons', 'name', i) }}
               </mat-error>
             </mat-form-field>
           </td>
@@ -67,7 +66,7 @@
               <input matInput formControlName="youtubeUrl">
 
               <mat-error *ngIf="getLessonsFormArray()[i].get('youtubeUrl')?.invalid">
-                {{ getErrorMessage('name') }}
+                {{ formUtils.getFormArrayFieldErrorMessage(form, 'lessons', 'youtubeUrl', i) }}
               </mat-error>
             </mat-form-field>
           </td>

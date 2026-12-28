@@ -59,9 +59,12 @@ export class FormUtilsService {
     return this.getErrorMessageFromField(field)
   }
 
-  isFormArrayRequired(formGroup: UntypedFormGroup) {
-    const lessons = formGroup.get('lessons') as UntypedFormArray;
+  isFormArrayRequired(formGroup: UntypedFormGroup, formArrayName: string) {
+    const lessons = formGroup.get(formArrayName) as UntypedFormArray | null;
 
-    return !lessons.valid && lessons.hasError('required') && lessons.touched;
+    return !!lessons
+      && lessons.length === 0
+      && lessons.hasError('required')
+      && lessons.touched;
   }
 }
