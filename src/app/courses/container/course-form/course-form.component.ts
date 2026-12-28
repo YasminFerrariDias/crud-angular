@@ -45,7 +45,7 @@ export class CourseFormComponent implements OnInit {
         Validators.maxLength(100)
       ]],
       category: ['', [Validators.required]],
-      lessons: this.formBuilder.array(this.retriverLessons(course))
+      lessons: this.formBuilder.array(this.retriverLessons(course), Validators.required)
     });
   }
 
@@ -64,8 +64,16 @@ export class CourseFormComponent implements OnInit {
   private createLesson(lesson: Lesson = {id: '', name: '', youtubeUrl: ''}) {
     return this.formBuilder.group({
       id: [lesson.id],
-      name: [lesson.name],
-      youtubeUrl: [lesson.youtubeUrl],
+      name: [lesson.name, [
+        Validators.required,
+        Validators.minLength(5),
+        Validators.maxLength(100)
+      ]],
+      youtubeUrl: [lesson.youtubeUrl, [
+        Validators.required,
+        Validators.minLength(5),
+        Validators.maxLength(50)
+      ]],
     })
   }
 
@@ -131,5 +139,11 @@ export class CourseFormComponent implements OnInit {
     }
 
     return 'Campo inválido.'
+  }
+
+  isFormArrayRequired() {
+    const lessons = this.form.get('lessons') as UntypedFormArray;
+
+    return !lessons.valid && lessons.hasError('required') && lessons.touched;
   }
 }
