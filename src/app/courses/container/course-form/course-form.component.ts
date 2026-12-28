@@ -35,15 +35,26 @@ export class CourseFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const course: Course = this.route.snapshot.data['course'];
+    const course: Course = this.route.snapshot.data['course'] ?? {
+      _id: '',
+      name: '',
+      category: '',
+      lessons: []
+    };
+
     this.form.setValue({
       _id: course._id,
       name: course.name,
-      category: course.category.trim().toLowerCase(),
-    })
+      category: course.category?.trim().toLowerCase() ?? '',
+    });
   }
 
   onSubmit() {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
     this.service.save(this.form.value)
       .subscribe({
         next: () => {
