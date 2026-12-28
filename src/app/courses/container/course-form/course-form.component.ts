@@ -1,3 +1,4 @@
+import { Lesson } from './../../model/lesson';
 import { Component, OnInit } from '@angular/core';
 import { NonNullableFormBuilder, UntypedFormArray, UntypedFormGroup, Validators } from '@angular/forms';
 import { Location } from '@angular/common';
@@ -5,7 +6,6 @@ import { CoursesService } from '../../services/courses.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute } from '@angular/router';
 import { Course } from '../../model/course';
-import { Lesson } from '../../model/lesson';
 
 @Component({
   selector: 'app-course-form',
@@ -71,6 +71,16 @@ export class CourseFormComponent implements OnInit {
 
   getLessonsFormArray() {
     return (<UntypedFormArray>this.form.get('lessons'))?.controls;
+  }
+
+  addNewLesson() {
+    const lessons = this.form.get('lessons') as UntypedFormArray;
+    lessons.push(this.createLesson());
+  }
+
+  removeLesson(index: number) {
+    const lessons = this.form.get('lessons') as UntypedFormArray;
+    lessons.removeAt(index);
   }
 
   onSubmit() {

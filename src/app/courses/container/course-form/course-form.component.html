@@ -31,7 +31,13 @@
 
       <mat-toolbar class="lesson-toolbar">
         <span>Aulas</span>
-        <button mat-icon-button color="accent" type="button" aria-label="Adicionar uma nova aula">
+        <button
+          mat-icon-button
+          color="accent"
+          (click)="addNewLesson()"
+          type="button"
+          aria-label="Adicionar uma nova aula"
+        >
           <mat-icon>add</mat-icon>
         </button>
       </mat-toolbar>
@@ -44,12 +50,25 @@
               <input matInput formControlName="name">
             </mat-form-field>
           </td>
-          <td style="width: 45%">
+
+          <td style="width: 30%">
             <mat-form-field class="full-width">
               <mat-label>URL</mat-label>
               <span matTextPrefix>https://youtu.be/</span>
               <input matInput formControlName="youtubeUrl">
             </mat-form-field>
+          </td>
+
+          <td>
+            <button
+              mat-icon-button
+              color="warn"
+              (click)="removeLesson(i)"
+              type="button"
+              aria-label="Remover a aula"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
           </td>
         </tr>
       </table>
