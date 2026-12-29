@@ -7,6 +7,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { ErrorDialogComponent } from '../../../shared/components/error-dialog/error-dialog.component';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfirmationDialogComponent } from '../../../shared/components/confirmation-dialog/confirmation-dialog.component';
+import { CoursePage } from '../../model/course-page';
+import { PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-courses',
@@ -16,8 +18,11 @@ import { ConfirmationDialogComponent } from '../../../shared/components/confirma
 })
 
 export class CoursesComponent implements OnInit {
-  courses$: Observable<Course[]> | null = null;
+  courses$: Observable<CoursePage> | null = null;
   displayedColumns = ['name', 'category', 'actions'];
+
+  pageIndex = 0;
+  pageSize = 10;
 
   constructor(
     private coursesService: CoursesService,
@@ -34,14 +39,19 @@ export class CoursesComponent implements OnInit {
     this.refresh();
   }
 
-  refresh() {
-    this.courses$ = this.coursesService.list()
+  refresh(pageEvent?: PageEvent) {
+    if (pageEvent) {
+      this.pageIndex = pageEvent.pageIndex;
+      this.pageSize = pageEvent.pageSize;
+    }
+
+    this.courses$ = this.coursesService.list(this.pageIndex, this.pageSize)
       .pipe(
         catchError(error => {
           this.onError('Erro ao carregar cursos.');
-          return of([])
+          return of({ courses: [], totalElements: 0, totalPages: 0 });
         })
-      )
+      );
   }
 
   onError(errorMsg: string): void {

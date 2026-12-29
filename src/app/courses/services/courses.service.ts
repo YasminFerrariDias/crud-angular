@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Course } from '../model/course';
 import { first } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { CoursePage } from '../model/course-page';
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +15,8 @@ export class CoursesService {
 
   constructor(private httpClient: HttpClient) { }
 
-  list() {
-    return this.httpClient.get<Course[]>(this.API)
+  list(page = 0, pageSize = 10) {
+    return this.httpClient.get<CoursePage>(this.API, { params: {page, pageSize} })
     .pipe(
       first(),
     );
