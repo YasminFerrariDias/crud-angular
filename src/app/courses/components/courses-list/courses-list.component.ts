@@ -1,11 +1,15 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Course } from '../../model/course';
+import { MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow } from '@angular/material/table';
+import { MatIcon } from '@angular/material/icon';
+import { MatMiniFabButton, MatIconButton } from '@angular/material/button';
+import { CategoryPipe } from '../../../shared/pipes/category.pipe';
 
 @Component({
-  selector: 'app-courses-list',
-  standalone: false,
-  templateUrl: './courses-list.component.html',
-  styleUrl: './courses-list.component.scss'
+    selector: 'app-courses-list',
+    templateUrl: './courses-list.component.html',
+    styleUrl: './courses-list.component.scss',
+    imports: [MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatIcon, MatMiniFabButton, MatIconButton, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow, CategoryPipe]
 })
 
 export class CoursesListComponent {
