@@ -4,7 +4,7 @@ import { NonNullableFormBuilder, UntypedFormArray, UntypedFormGroup, Validators,
 import { Location, NgIf, NgFor } from '@angular/common';
 import { CoursesService } from '../../services/courses.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Course } from '../../model/course';
 import { FormUtilsService } from '../../../shared/form/form-utils.service';
 import { MatCard, MatCardContent, MatCardActions } from '@angular/material/card';
@@ -31,6 +31,7 @@ export class CourseFormComponent implements OnInit {
     private snackBar: MatSnackBar,
     private location: Location,
     private route: ActivatedRoute,
+    private router: Router,
     public formUtils: FormUtilsService
   ) {
     this.form = this.formBuilder.group({
@@ -53,7 +54,7 @@ export class CourseFormComponent implements OnInit {
         Validators.minLength(5),
         Validators.maxLength(100)
       ]],
-      category: ['', [Validators.required]],
+      category: [course.category, [Validators.required]],
       lessons: this.formBuilder.array(this.retriverLessons(course), Validators.required)
     });
   }
@@ -117,6 +118,7 @@ export class CourseFormComponent implements OnInit {
 
   private onSuccess() {
     this.snackBar.open('Curso salvo com sucesso!', '', { duration: 5000 });
+    this.router.navigate(['/courses']);
   }
 
   private onError() {
