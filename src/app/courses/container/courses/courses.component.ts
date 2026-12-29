@@ -11,7 +11,7 @@ import { CoursePage } from '../../model/course-page';
 import { PageEvent, MatPaginator } from '@angular/material/paginator';
 import { MatCard } from '@angular/material/card';
 import { MatToolbar } from '@angular/material/toolbar';
-import { NgIf, AsyncPipe } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { CoursesListComponent } from '../../components/courses-list/courses-list.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
@@ -19,7 +19,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
     selector: 'app-courses',
     templateUrl: './courses.component.html',
     styleUrl: './courses.component.scss',
-    imports: [MatCard, MatToolbar, NgIf, CoursesListComponent, MatPaginator, MatProgressSpinner, AsyncPipe]
+    imports: [MatCard, MatToolbar, CoursesListComponent, MatPaginator, MatProgressSpinner, AsyncPipe]
 })
 
 export class CoursesComponent implements OnInit {

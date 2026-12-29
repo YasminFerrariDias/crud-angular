@@ -1,7 +1,7 @@
 import { Lesson } from './../../model/lesson';
 import { Component, OnInit } from '@angular/core';
 import { NonNullableFormBuilder, UntypedFormArray, UntypedFormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { Location, NgIf, NgFor } from '@angular/common';
+import { Location } from '@angular/common';
 import { CoursesService } from '../../services/courses.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -19,7 +19,7 @@ import { MatIcon } from '@angular/material/icon';
     selector: 'app-course-form',
     templateUrl: './course-form.component.html',
     styleUrl: './course-form.component.scss',
-    imports: [MatCard, MatToolbar, MatCardContent, ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatHint, NgIf, MatError, MatSelect, MatOption, MatIconButton, MatIcon, NgFor, MatPrefix, MatCardActions, MatButton]
+    imports: [MatCard, MatToolbar, MatCardContent, ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatHint, MatError, MatSelect, MatOption, MatIconButton, MatIcon, MatPrefix, MatCardActions, MatButton]
 })
 
 export class CourseFormComponent implements OnInit {
