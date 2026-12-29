@@ -8,17 +8,36 @@ import { ErrorDialogComponent } from '../../../shared/components/error-dialog/er
 import { ActivatedRoute, Router } from '@angular/router';
 import { ConfirmationDialogComponent } from '../../../shared/components/confirmation-dialog/confirmation-dialog.component';
 import { CoursePage } from '../../model/course-page';
-import { PageEvent, MatPaginator } from '@angular/material/paginator';
+import { MatPaginatorIntl, PageEvent, MatPaginator } from '@angular/material/paginator';
 import { MatCard } from '@angular/material/card';
 import { MatToolbar } from '@angular/material/toolbar';
 import { AsyncPipe } from '@angular/common';
 import { CoursesListComponent } from '../../components/courses-list/courses-list.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
+class PortuguesePaginatorIntl extends MatPaginatorIntl {
+  override itemsPerPageLabel = 'Itens por página:';
+  override nextPageLabel = 'Próxima página';
+  override previousPageLabel = 'Página anterior';
+  override firstPageLabel = 'Primeira página';
+  override lastPageLabel = 'Última página';
+
+  override getRangeLabel = (page: number, pageSize: number, length: number): string => {
+    if (length === 0 || pageSize === 0) {
+      return `0 de ${length}`;
+    }
+
+    const startIndex = page * pageSize;
+    const endIndex = Math.min(startIndex + pageSize, length);
+    return `${startIndex + 1} – ${endIndex} de ${length}`;
+  };
+}
+
 @Component({
     selector: 'app-courses',
     templateUrl: './courses.component.html',
     styleUrl: './courses.component.scss',
+    providers: [{ provide: MatPaginatorIntl, useClass: PortuguesePaginatorIntl }],
     imports: [MatCard, MatToolbar, CoursesListComponent, MatPaginator, MatProgressSpinner, AsyncPipe]
 })
 
