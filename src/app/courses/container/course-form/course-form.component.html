@@ -41,7 +41,7 @@
           (click)="addNewLesson()"
           type="button"
           aria-label="Adicionar uma nova aula"
-          >
+        >
           <mat-icon>add</mat-icon>
         </button>
       </mat-toolbar>
@@ -55,7 +55,7 @@
       <table class="full-width" formArrayName="lessons">
         @for (lesson of getLessonsFormArray(); track lesson; let i = $index) {
           <tr [formGroupName]="i">
-            <td style="width: 55%">
+            <td class="lesson-name">
               <mat-form-field class="full-width">
                 <mat-label>Nome da Aula</mat-label>
                 <input matInput formControlName="name">
@@ -66,11 +66,11 @@
                 }
               </mat-form-field>
             </td>
-            <td style="width: 30%">
+
+            <td class="lesson-url">
               <mat-form-field class="full-width">
-                <mat-label>URL</mat-label>
-                <span matTextPrefix>https://youtu.be/</span>
-                <input matInput formControlName="youtubeUrl">
+                <span matTextPrefix>URL: https://youtu.be/</span>
+                <input matInput formControlName="youtubeUrl" aria-label="URL">
                 @if (getLessonsFormArray()[i].get('youtubeUrl')?.invalid) {
                   <mat-error>
                     {{ formUtils.getFormArrayFieldErrorMessage(form, 'lessons', 'youtubeUrl', i) }}
@@ -78,14 +78,15 @@
                 }
               </mat-form-field>
             </td>
-            <td>
+
+            <td class="lesson-action">
               <button
                 mat-icon-button
                 color="warn"
                 (click)="removeLesson(i)"
                 type="button"
                 aria-label="Remover a aula"
-                >
+              >
                 <mat-icon>delete</mat-icon>
               </button>
             </td>

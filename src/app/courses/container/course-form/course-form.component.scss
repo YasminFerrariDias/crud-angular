@@ -4,6 +4,10 @@ mat-card {
   text-align: center;
 }
 
+mat-card > mat-toolbar {
+  margin-bottom: 12px;
+}
+
 .full-width {
   width: 100%;
 }
@@ -13,8 +17,16 @@ mat-card {
 }
 
 .lesson-toolbar {
-  height: 48px;
+  height: 40px;
+  min-height: 40px;
+  font-size: 14px;
   justify-content: space-between;
+  margin-bottom: 12px;
+
+  span {
+    font-size: 14px;
+    font-weight: 500;
+  }
 }
 
 mat-card-actions {
@@ -28,4 +40,33 @@ mat-card-actions {
   text-align: left;
   font-size: 12px;
   line-height: 16px;
+}
+
+/* Tabela das aulas */
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+
+  td {
+    padding: 0 4px;
+    vertical-align: top;
+  }
+
+  .lesson-name {
+    width: 48%;
+  }
+
+  .lesson-action {
+    width: 56px;
+    text-align: center;
+    position: relative;
+
+    button {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
 }
